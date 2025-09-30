@@ -1,16 +1,30 @@
-# React + Vite
+# 🛒 Sistema do Consumidor (Frontend React/Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este é o painel onde o consumidor interage com o catálogo de produtos, cria novos pedidos e acompanha o status (Kanban) dos seus pedidos.
 
-Currently, two official plugins are available:
+## Funcionalidades Principais
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* **Criação de Pedidos:** Seleção de produtos do catálogo e submissão de novos pedidos (`POST /orders`).
+* **Acompanhamento Kanban:** Visualização do status de pedidos em colunas (Pendente, Em Andamento, Finalizado, Recusado).
+* **Exclusão:** Permite a exclusão de pedidos que ainda estejam no status **Pendente** (`DELETE /orders/:id`).
+* **Catálogo:** Busca o catálogo de produtos na API (`GET /products`).
 
-## React Compiler
+## Arquitetura e Tecnologia
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **Framework:** React
+* **Ferramenta de Build:** Vite
+* **Comunicação:** API Central (REST/HTTP)
 
-## Expanding the ESLint configuration
+## Como Executar
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Pré-requisito:** Certifique-se de que a **API Central (Backend)** esteja rodando e acessível.
+2.  **Instalação de Dependências:**
+    ```bash
+    npm install
+    ```
+3.  **Configuração da API:** Verifique se o arquivo de serviço (ex: `src/services/requests.js`) aponta para a URL correta da API.
+4.  **Iniciar a Aplicação:**
+    ```bash
+    npm run dev
+    ```
+5.  Acesse `http://localhost:[PORTA]` no seu navegador.
